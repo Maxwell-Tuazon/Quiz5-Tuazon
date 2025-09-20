@@ -160,6 +160,48 @@
             </div>
         </div>
     </div>
+    <!-- Statistics Cards -->
+<div class="row">
+<!-- Total Exams Taken -->
+<div class="col-md-3">
+<div class="card text-white bg-primary mb-3">
+<div class="card-header">Total Exams Taken</div>
+<div class="card-body">
+<h5 class="card-title">{{ total_exams_taken }}</h5>
+</div>
+</div>
+</div>
+
+<!-- Exams Passed -->
+<div class="col-md-3">
+<div class="card text-white bg-success mb-3">
+<div class="card-header">Exams Passed</div>
+<div class="card-body">
+<h5 class="card-title">{{ passed_count }}</h5>
+</div>
+</div>
+</div>
+
+<!-- Exams Failed -->
+<div class="col-md-3">
+<div class="card text-white bg-danger mb-3">
+<div class="card-header">Exams Failed</div>
+<div class="card-body">
+<h5 class="card-title">{{ failed_count }}</h5>
+</div>
+</div>
+</div>
+
+<!-- Pass Rate -->
+<div class="col-md-3">
+<div class="card text-white bg-info mb-3">
+<div class="card-header">Pass Rate</div>
+<div class="card-body">
+<h5 class="card-title">{{ pass_rate|floatformat:2 }}%</h5>
+</div>
+</div>
+</div>
+</div>
 
     <!-- Navigation Actions -->
     <div class="row">

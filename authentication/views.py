@@ -42,6 +42,8 @@ class CustomLoginView(LoginView):
 
 
 class CustomLogoutView(RedirectView):
+    def get_redirect_url(self, *args, **kwargs):
+        return reverse_lazy('authentication:signin')
     
     def get(self, request, *args, **kwargs):
         if request.user.is_authenticated:
@@ -205,7 +207,11 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         student = self.request.user
-        
+        total_exams_taken = ExamSubmission.objects.filter(
+            student=student,
+            is_completed=True
+        ).count()
+
         # Get all exam submissions for this student
         all_submissions = ExamSubmission.objects.filter(
             student=student,
@@ -223,7 +229,15 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
         
         # Get recent exam history (last 10)
         recent_submissions = all_submissions[:10]
-        
+
+        total_exams_taken = all_submissions.count()
+
+        passed_count = 0
+        for submission in all_submissions:
+            if submission.percentage >= submission.exam.passing_percentage:
+                passed_count += 1
+        failed_count = total_exams_taken - passed_count
+        pass_rate = (passed_count / total_exams_taken) * 100 if total_exams_taken > 0 else 0
         
         # Get performance by exam
         exam_performance = []
@@ -250,6 +264,10 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
             'recent_submissions': recent_submissions,
             'exam_performance': exam_performance,
             'grade_ranges': grade_ranges,
+            'total_exams_taken': total_exams_taken,
+            'passed_count': passed_count,
+            'failed_count': failed_count,
+            'pass_rate': pass_rate,
         })
         
         return context
